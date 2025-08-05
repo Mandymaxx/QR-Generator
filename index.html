@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css">
+    <title>QR Code Generator</title>
+</head>
+<body>
+    <div class="container">
+        <p>Enter your Text or URL Here</p>
+        <input type="text" placeholder="text or URL" id="textInput">
+        <div id="img-box">
+            <img id="qrImage" src="">
+        </div>
+        <button id="generateButton">Generate QR Code</button>
+    </div>
+
+
+    <script>
+        let imgBox = document.getElementById("img-box");
+        let qrImage = document.getElementById("qrImage");
+        let textInput = document.getElementById("textInput");
+        let generateButton = document.getElementById("generateButton");
+
+        function generateQRCode() {
+            if(textInput.value.length > 0){
+                qrImage.src ="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data="+ textInput.value;
+                imgBox.classList.add("show-img");
+            
+        }else{
+            textInput.classList.add("error");
+            setTimeout(() => {   
+            }, timeout = 1000);
+        }
+    };
+
+        generateButton.addEventListener("click",()=>{
+            generateQRCode();
+        })
+
+         
+    </script>
+
+</body>
+</html>
+
